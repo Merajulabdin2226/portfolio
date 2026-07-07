@@ -194,6 +194,7 @@
     #hero {
       height: 100vh;
       min-height: 700px;
+      max-height: 950px;
       position: relative;
       display: flex;
       align-items: center;
@@ -242,6 +243,254 @@
       height: 25%;
       background: linear-gradient(to top, var(--bg-dark), transparent);
       z-index: 1;
+    }
+
+    /* ───── AURORA / AMBIENT GRADIENT BLOBS ───── */
+    .hero-aurora {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+
+    .aurora-blob.b1 {
+      width: 420px;
+      height: 420px;
+      top: -10%;
+      right: 5%;
+      background: radial-gradient(circle, rgba(201, 151, 58, 0.55), transparent 70%);
+      animation: aurora-float-1 16s ease-in-out infinite;
+    }
+
+    .aurora-blob.b2 {
+      width: 320px;
+      height: 320px;
+      bottom: 5%;
+      right: 20%;
+      background: radial-gradient(circle, rgba(91, 82, 214, 0.4), transparent 70%);
+      animation: aurora-float-2 20s ease-in-out infinite;
+    }
+
+    .aurora-blob.b3 {
+      width: 260px;
+      height: 260px;
+      top: 35%;
+      right: 45%;
+      background: radial-gradient(circle, rgba(136, 85, 221, 0.3), transparent 70%);
+      animation: aurora-float-3 24s ease-in-out infinite;
+    }
+
+    @keyframes aurora-float-1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-40px, 50px) scale(1.15);
+      }
+    }
+
+    @keyframes aurora-float-2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(30px, -40px) scale(1.1);
+      }
+    }
+
+    @keyframes aurora-float-3 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-25px, -25px) scale(0.9);
+      }
+    }
+
+    /* ───── GRAIN OVERLAY ───── */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+      opacity: 0.035;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+    /* ───── HERO GROWTH ANALYTICS CARDS ───── */
+    .hero-growth-card {
+      position: absolute;
+      z-index: 15;
+      background: rgba(15, 15, 15, 0.55);
+      backdrop-filter: blur(16px) saturate(1.3);
+      border: 1px solid rgba(201, 151, 58, 0.28);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(201, 151, 58, 0.08);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .hero-growth-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: card-float 5s ease-in-out 0.8s infinite;
+    }
+
+    @keyframes card-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .card-rank {
+      top: 14%;
+      right: 6%;
+      width: 190px;
+    }
+
+    .card-traffic {
+      bottom: 16%;
+      right: 12%;
+      width: 210px;
+    }
+
+    .growth-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .growth-card-icon {
+      font-size: 1rem;
+    }
+
+    .growth-card-label {
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .growth-card-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Mini animated bar chart */
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 40px;
+    }
+
+    .mini-bar {
+      flex: 1;
+      background: linear-gradient(to top, var(--gold-dim), var(--gold-light));
+      border-radius: 2px 2px 0 0;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hero-growth-card.visible .mini-bar,
+    .metric-row.visible .mini-bar {
+      transform: scaleY(1);
+    }
+
+    /* Mini animated line/area chart */
+    .mini-chart-svg {
+      width: 100%;
+      height: 46px;
+      display: block;
+      overflow: visible;
+    }
+
+    .mini-chart-path {
+      fill: none;
+      stroke: var(--gold-light);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .hero-growth-card.visible .mini-chart-path {
+      stroke-dashoffset: 0;
+    }
+
+    .mini-chart-area {
+      opacity: 0;
+      transition: opacity 0.6s ease 0.25s;
+    }
+
+    .hero-growth-card.visible .mini-chart-area {
+      opacity: 1;
+    }
+
+    .mini-chart-dot {
+      opacity: 0;
+      transition: opacity 0.3s ease 0.8s;
+    }
+
+    .hero-growth-card.visible .mini-chart-dot {
+      opacity: 1;
+      animation: dot-pulse 1.8s ease-in-out 1.1s infinite;
+    }
+
+    @keyframes dot-pulse {
+
+      0%,
+      100% {
+        r: 3;
+        opacity: 1;
+      }
+
+      50% {
+        r: 5;
+        opacity: 0.6;
+      }
+    }
+
+    @media (max-width: 1350px) {
+      .hero-growth-card {
+        display: none;
+      }
     }
 
     /* Hero inner layout: two-column */
@@ -308,6 +557,32 @@
       font-weight: 600;
       margin-bottom: 1.2rem;
       font-family: 'Syne', sans-serif;
+    }
+
+    .hero-name-shimmer {
+      background: linear-gradient(100deg,
+          var(--gold-light) 0%,
+          #fff 20%,
+          var(--gold) 40%,
+          var(--gold-light) 60%,
+          #fff 80%,
+          var(--gold) 100%);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: shimmer-move 6s linear infinite;
+    }
+
+    @keyframes shimmer-move {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 300% 50%;
+      }
     }
 
     .hero-desc {
@@ -538,6 +813,239 @@
       color: var(--white);
       line-height: 1.1;
       margin-bottom: 1.5rem;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 400px) {
+      .section-title {
+        font-size: clamp(1.8rem, 9vw, 2.2rem);
+      }
+    }
+
+    /* ───── GROWTH STRIP (live marquee + animated metrics) ───── */
+    #growth-strip {
+      background: #060606;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0 0 3.5rem;
+      overflow: hidden;
+    }
+
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding: 1.1rem 0;
+      background: linear-gradient(90deg, rgba(201, 151, 58, 0.08), rgba(91, 82, 214, 0.06));
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 22s linear infinite;
+    }
+
+    .ticker-track span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      padding: 0 1.4rem;
+      white-space: nowrap;
+      text-shadow: 0 0 18px rgba(201, 151, 58, 0.35);
+    }
+
+    .ticker-track span.dim {
+      color: rgba(255, 255, 255, 0.75);
+      text-shadow: none;
+      font-weight: 600;
+    }
+
+    .ticker-track span.dot {
+      color: var(--gold);
+      font-size: 1rem;
+      padding: 0 0.4rem;
+    }
+
+    @keyframes ticker-scroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .metrics-heading {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Single unified readout panel — one bordered console, not four repeated cards */
+    .readout-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .readout-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.6rem;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .readout-head::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(201, 151, 58, 0.7);
+      flex: none;
+    }
+
+    .metric-row {
+      display: flex;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .metric-row.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .metric-col {
+      flex: 1 1 0;
+      padding: 1.8rem 1.6rem;
+      border-right: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .metric-col:last-child {
+      border-right: none;
+    }
+
+    .metric-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-value {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 2.4rem;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .metric-suffix {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--slate);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .metric-chart-svg {
+      width: 100%;
+      height: 32px;
+      display: block;
+      overflow: visible;
+    }
+
+    .metric-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 32px;
+    }
+
+    .metric-bars .mini-bar {
+      width: 9px;
+      flex: none;
+      background: linear-gradient(to top, var(--gold-dim), var(--gold));
+      border-radius: 1px;
+    }
+
+    .metric-path {
+      fill: none;
+      stroke: var(--gold-light);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .metric-row.visible .metric-path {
+      stroke-dashoffset: 0;
+    }
+
+    .metric-area {
+      opacity: 0;
+      transition: opacity 0.7s ease 0.3s;
+    }
+
+    .metric-row.visible .metric-area {
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .metric-row {
+        flex-wrap: wrap;
+      }
+
+      .metric-col {
+        flex: 1 1 50%;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .metric-col:nth-child(2) {
+        border-right: none;
+      }
+
+      .metric-col:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .metric-col {
+        flex: 1 1 100%;
+        border-right: none;
+      }
+
+      .metric-col:not(:last-child) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .ticker-track span {
+        font-size: 1.1rem;
+      }
     }
 
     /* ───── ABOUT ───── */
@@ -564,43 +1072,41 @@
       font-weight: 600;
     }
 
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+    /* Key/value readout — reused in About stats and Contact info */
+    .kv-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .about-text .kv-list {
       margin-top: 2.5rem;
     }
 
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      text-align: center;
-      transition: border-color 0.3s;
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .stat-card:hover {
-      border-color: var(--gold);
-    }
-
-    .stat-num {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: var(--gold);
-      line-height: 1;
-    }
-
-    .stat-label {
+    .kv-key {
+      font-family: 'Space Mono', monospace;
       font-size: 0.78rem;
       color: var(--slate);
-      margin-top: 0.3rem;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    /* Timeline */
+    .kv-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-align: right;
+    }
+
+    /* Timeline — styled as a career log */
     .timeline {
       position: relative;
       padding-left: 1.5rem;
@@ -634,12 +1140,44 @@
       box-shadow: 0 0 12px rgba(201, 151, 58, 0.5);
     }
 
+    .timeline-item.is-current::before {
+      background: var(--gold-light);
+      animation: timeline-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes timeline-pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 12px rgba(201, 151, 58, 0.5);
+      }
+
+      50% {
+        box-shadow: 0 0 18px rgba(232, 185, 106, 0.9);
+      }
+    }
+
     .timeline-date {
-      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
       color: var(--gold);
       letter-spacing: 1px;
       text-transform: uppercase;
       margin-bottom: 0.3rem;
+    }
+
+    .timeline-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--gold-light);
+      background: rgba(201, 151, 58, 0.12);
+      border: 1px solid rgba(201, 151, 58, 0.35);
+      border-radius: 3px;
+      padding: 0.05rem 0.4rem;
+      letter-spacing: 1px;
     }
 
     .timeline-title {
@@ -660,132 +1198,111 @@
       background: var(--bg-mid);
     }
 
-    .exp-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+    /* Mock search results — the case studies, presented the way they actually get found */
+    .serp-searchbar {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9rem 1.4rem;
+      max-width: 560px;
+      margin-bottom: 0.8rem;
+    }
+
+    .serp-searchbar svg {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      stroke: var(--slate);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .serp-search-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--light);
+    }
+
+    .serp-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--slate);
+      letter-spacing: 0.5px;
+      margin-bottom: 2.5rem;
+    }
+
+    .serp-results {
       margin-bottom: 4rem;
     }
 
-    .exp-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.8rem;
-      transition: all 0.3s;
-      cursor: default;
+    .serp-result {
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: padding-left 0.3s ease;
     }
 
-    .exp-card:hover {
-      border-color: var(--gold);
-      box-shadow: 0 8px 32px rgba(201, 151, 58, 0.12);
-      transform: translateY(-4px);
+    .serp-result:first-child {
+      padding-top: 0;
     }
 
-    .exp-niche {
-      font-size: 0.7rem;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 0.6rem;
-      font-weight: 600;
+    .serp-result:hover {
+      padding-left: 0.8rem;
+      border-color: rgba(201, 151, 58, 0.4);
     }
 
-    .exp-title {
+    .serp-breadcrumb {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--slate);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+
+    .serp-breadcrumb .seg-sep {
+      color: var(--gold-dim);
+      margin: 0 0.35rem;
+    }
+
+    .serp-title {
       font-family: 'Syne', sans-serif;
-      font-size: 1rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      color: var(--white);
-      margin-bottom: 0.8rem;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
       line-height: 1.3;
+      text-decoration: none;
+      display: inline-block;
     }
 
-    .exp-desc {
-      font-size: 0.83rem;
+    .serp-result:hover .serp-title {
+      text-decoration: underline;
+      text-decoration-color: rgba(232, 185, 106, 0.5);
+      text-underline-offset: 3px;
+    }
+
+    .serp-desc {
+      font-size: 0.88rem;
       color: var(--slate);
       line-height: 1.7;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
+      max-width: 640px;
     }
 
-    .exp-achievement {
-      font-size: 0.78rem;
+    .serp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
       color: var(--gold);
+      background: rgba(201, 151, 58, 0.08);
+      border: 1px solid rgba(201, 151, 58, 0.25);
+      border-radius: 4px;
+      padding: 0.3rem 0.7rem;
       font-weight: 600;
-    }
-
-    /* Work History */
-    .work-history {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem;
-    }
-
-    .work-history h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .work-item {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 2rem;
-      margin-bottom: 2rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .work-item:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .work-period {
-      font-size: 0.8rem;
-      color: var(--gold);
-      font-weight: 600;
-      padding-top: 0.2rem;
-    }
-
-    .work-role {
-      font-family: 'Syne', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 0.2rem;
-    }
-
-    .work-company {
-      font-size: 0.85rem;
-      color: var(--gold);
-      margin-bottom: 0.7rem;
-    }
-
-    .work-list {
-      list-style: none;
-    }
-
-    .work-list li {
-      font-size: 0.83rem;
-      color: var(--slate);
-      line-height: 1.6;
-      padding-left: 1rem;
-      position: relative;
-      margin-bottom: 0.3rem;
-    }
-
-    .work-list li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-      font-size: 0.75rem;
     }
 
     /* ───── ACHIEVEMENTS ───── */
@@ -793,45 +1310,11 @@
       background: var(--bg-dark);
     }
 
-    .ach-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
+    .ach-stat-row {
+      display: flex;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       margin-bottom: 4rem;
-    }
-
-    .ach-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem 2rem;
-      text-align: center;
-      transition: all 0.3s;
-    }
-
-    .ach-card:hover {
-      border-color: var(--gold);
-      box-shadow: 0 0 30px rgba(201, 151, 58, 0.1);
-    }
-
-    .ach-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .ach-num {
-      font-family: 'Syne', sans-serif;
-      font-size: 3rem;
-      font-weight: 800;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .ach-label {
-      font-size: 0.85rem;
-      color: var(--slate);
-      line-height: 1.5;
     }
 
     .ranking-story {
@@ -846,7 +1329,7 @@
       font-size: 1.3rem;
       font-weight: 700;
       color: var(--white);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.8rem;
     }
 
     .ranking-flow {
@@ -864,6 +1347,11 @@
       text-align: center;
       flex: 1;
       min-width: 120px;
+    }
+
+    .rank-step.is-final {
+      border-color: var(--gold);
+      background: rgba(201, 151, 58, 0.08);
     }
 
     .rank-step-label {
@@ -942,8 +1430,10 @@
     }
 
     .skill-track {
-      height: 4px;
+      position: relative;
+      height: 3px;
       background: rgba(255, 255, 255, 0.08);
+      background-image: linear-gradient(to right, transparent 24.5%, rgba(255, 255, 255, 0.14) 24.5% 25.5%, transparent 25.5% 49.5%, rgba(255, 255, 255, 0.14) 49.5% 50.5%, transparent 50.5% 74.5%, rgba(255, 255, 255, 0.14) 74.5% 75.5%, transparent 75.5%);
       border-radius: 2px;
       overflow: hidden;
     }
@@ -1008,41 +1498,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
       align-items: start;
-    }
-
-    .contact-info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.2rem;
-      padding: 1.5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      transition: border-color 0.3s;
-    }
-
-    .contact-info-item:hover {
-      border-color: var(--gold);
-    }
-
-    .contact-icon {
-      font-size: 1.4rem;
-      padding-top: 0.1rem;
-    }
-
-    .contact-info-label {
-      font-size: 0.72rem;
-      color: var(--slate);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 0.3rem;
-    }
-
-    .contact-info-val {
-      font-size: 0.9rem;
-      color: var(--white);
-      font-weight: 500;
     }
 
     .contact-form {
@@ -1139,34 +1594,18 @@
         grid-template-columns: 1fr;
       }
 
-      .exp-grid {
-        grid-template-columns: 1fr 1fr;
+      .ach-stat-row {
+        flex-wrap: wrap;
       }
 
-      .ach-grid {
-        grid-template-columns: 1fr 1fr;
+      .ach-stat-row .metric-col {
+        flex: 1 1 50%;
+        border-bottom: 1px solid var(--border);
       }
 
-      nav {
-        padding: 1rem 1.5rem;
-      }
-
-      .nav-links {
-        gap: 1.5rem;
-      }
-
-      .about-grid,
-      .contact-grid,
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .exp-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .ach-grid {
-        grid-template-columns: 1fr 1fr;
+      .ach-stat-row .metric-col:nth-child(2),
+      .ach-stat-row .metric-col:nth-child(4) {
+        border-right: none;
       }
 
       nav {
@@ -1180,16 +1619,6 @@
 
     @media (max-width: 640px) {
 
-      .exp-grid,
-      .ach-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .work-item {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-      }
-
       .container {
         padding: 0 1.5rem;
       }
@@ -1203,27 +1632,17 @@
         text-align: center;
       }
 
-      .exp-grid,
-      .ach-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .work-item {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-      }
-
-      .container {
-        padding: 0 1.5rem;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      footer {
+      .ach-stat-row {
         flex-direction: column;
-        text-align: center;
+      }
+
+      .ach-stat-row .metric-col {
+        flex: 1 1 100%;
+        border-right: none;
+      }
+
+      .serp-searchbar {
+        max-width: 100%;
       }
     }
 
@@ -1406,21 +1825,6 @@
       will-change: transform;
     }
 
-    /* Card hover lift */
-    .exp-card,
-    .ach-card,
-    .stat-card {
-      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .exp-card:hover {
-      transform: translateY(-8px) scale(1.02);
-    }
-
-    .ach-card:hover {
-      transform: translateY(-8px) scale(1.02);
-    }
-
     /* Glowing text on scroll reveal */
     .glow-text {
       opacity: 0;
@@ -1456,6 +1860,42 @@
       }
     }
 
+    /* ───── REDUCED MOTION (sections below hero) ───── */
+    @media (prefers-reduced-motion: reduce) {
+
+      .fade-in,
+      .slide-left,
+      .slide-right,
+      .slide-up,
+      .zoom-in,
+      .flip-in,
+      .stagger-children>*,
+      .metric-row,
+      .metric-path,
+      .metric-area,
+      .mini-bar,
+      .skill-fill,
+      .serp-result {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .ticker-track {
+        animation: none !important;
+      }
+
+      .timeline-item.is-current::before {
+        animation: none !important;
+      }
+    }
+
+    /* ───── FOCUS VISIBILITY ───── */
+    .form-input:focus-visible,
+    .btn-submit:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
 
     /* ───── BUTTONS ───── */
     .btn-gold {
@@ -1509,6 +1949,7 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZR235NW" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <div class="grain-overlay"></div>
   <div id="scroll-progress"></div>
 
   <!-- NAV -->
@@ -1535,6 +1976,13 @@
         alt="Meraj Ul Abdin">
     </div>
 
+    <!-- Aurora ambient gradient blobs -->
+    <div class="hero-aurora">
+      <div class="aurora-blob b1"></div>
+      <div class="aurora-blob b2"></div>
+      <div class="aurora-blob b3"></div>
+    </div>
+
     <!-- Dot grid decoration -->
     <div class="hero-dots">
       <span></span><span></span><span></span><span></span><span></span>
@@ -1544,12 +1992,51 @@
       <span></span><span></span><span></span><span></span><span></span>
     </div>
 
+    <!-- Floating growth-analytics cards -->
+    <div class="hero-growth-card card-rank" id="card-rank">
+      <div class="growth-card-top">
+        <span class="growth-card-icon">🔍</span>
+        <span class="growth-card-label">Page 1 Rankings</span>
+      </div>
+      <div class="growth-card-num"><span class="count-target" data-count="85">0</span>%</div>
+      <div class="mini-bars">
+        <div class="mini-bar" style="height:35%"></div>
+        <div class="mini-bar" style="height:55%"></div>
+        <div class="mini-bar" style="height:45%"></div>
+        <div class="mini-bar" style="height:70%"></div>
+        <div class="mini-bar" style="height:60%"></div>
+        <div class="mini-bar" style="height:90%"></div>
+        <div class="mini-bar" style="height:100%"></div>
+      </div>
+    </div>
+
+    <div class="hero-growth-card card-traffic" id="card-traffic">
+      <div class="growth-card-top">
+        <span class="growth-card-icon">📈</span>
+        <span class="growth-card-label">Organic Traffic Growth</span>
+      </div>
+      <div class="growth-card-num">+<span class="count-target" data-count="247">0</span>%</div>
+      <svg class="mini-chart-svg" viewBox="0 0 200 46" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c9973a" stop-opacity="0.5" />
+            <stop offset="100%" stop-color="#c9973a" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="mini-chart-area" fill="url(#chartFill)"
+          d="M0,40 L20,36 L40,38 L60,28 L80,30 L100,18 L120,20 L140,10 L160,12 L180,4 L200,6 L200,46 L0,46 Z" />
+        <path class="mini-chart-path"
+          d="M0,40 L20,36 L40,38 L60,28 L80,30 L100,18 L120,20 L140,10 L160,12 L180,4 L200,6" />
+        <circle class="mini-chart-dot" cx="200" cy="6" r="3" fill="#e8b96a" />
+      </svg>
+    </div>
+
     <!-- Two-column inner: text left, photo right -->
     <div class="hero-inner">
       <!-- LEFT: text -->
       <div class="hero-content">
         <div class="hero-greeting">Hi, I'm</div>
-        <h1 class="hero-name">Meraj<br>Ul Abdin</h1>
+        <h1 class="hero-name">Meraj<br><span class="hero-name-shimmer">Ul Abdin</span></h1>
         <div class="hero-title">SEO Executive &amp; Front-End Developer</div>
 
         <div class="hero-typing-wrap">
@@ -1568,7 +2055,8 @@
         </div>
 
         <div class="hero-socials">
-          <a href="" class="hero-social-link" target="_blank" title="LinkedIn">in</a>
+          <a href="https://www.linkedin.com/in/meraj-ul-abdin-812247375/" class="hero-social-link" target="_blank"
+            title="LinkedIn">in</a>
           <a href="https://www.instagram.com/binzain414/" class="hero-social-link" target="_blank"
             title="Instagram">🅾</a>
           <a href="mailto:merajulabdin2226@gmail.com" class="hero-social-link" title="Email">@</a>
@@ -1583,6 +2071,110 @@
     <div class="scroll-down">
       <span>Scroll</span>
       <span>Down</span>
+    </div>
+  </section>
+
+  <!-- GROWTH STRIP: live marquee + animated metric graphs -->
+  <section id="growth-strip">
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span>SEO GROWTH</span><span class="dot">✦</span>
+        <span class="dim">Traffic ↑</span><span class="dot">✦</span>
+        <span>BRAND VISIBILITY</span><span class="dot">✦</span>
+        <span class="dim">Lead Generation ↑</span><span class="dot">✦</span>
+        <span>RANKINGS #1</span><span class="dot">✦</span>
+        <span class="dim">Organic Reach ↑</span><span class="dot">✦</span>
+        <span>DIGITAL MARKETING</span><span class="dot">✦</span>
+        <span class="dim">Conversions ↑</span><span class="dot">✦</span>
+        <span>SEO GROWTH</span><span class="dot">✦</span>
+        <span class="dim">Traffic ↑</span><span class="dot">✦</span>
+        <span>BRAND VISIBILITY</span><span class="dot">✦</span>
+        <span class="dim">Lead Generation ↑</span><span class="dot">✦</span>
+        <span>RANKINGS #1</span><span class="dot">✦</span>
+        <span class="dim">Organic Reach ↑</span><span class="dot">✦</span>
+        <span>DIGITAL MARKETING</span><span class="dot">✦</span>
+        <span class="dim">Conversions ↑</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="metrics-heading fade-in">
+        <div class="section-label" style="justify-content:center;">Live Impact</div>
+        <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">Growth That Compounds</h2>
+      </div>
+
+      <div class="readout-panel fade-in">
+        <div class="readout-head">metrics.live — last 90 days</div>
+        <div class="metric-row">
+          <div class="metric-col">
+            <div class="metric-value-row">
+              <span class="metric-value" data-fast-count="180">0</span><span class="metric-suffix">%</span>
+            </div>
+            <div class="metric-label">Website Traffic Growth</div>
+            <svg class="metric-chart-svg" viewBox="0 0 160 40" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c9973a" stop-opacity="0.5" />
+                  <stop offset="100%" stop-color="#c9973a" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="metric-area" fill="url(#m1)"
+                d="M0,34 L20,30 L40,32 L60,22 L80,24 L100,14 L120,16 L140,6 L160,8 L160,40 L0,40 Z" />
+              <path class="metric-path" d="M0,34 L20,30 L40,32 L60,22 L80,24 L100,14 L120,16 L140,6 L160,8" />
+            </svg>
+          </div>
+
+          <div class="metric-col">
+            <div class="metric-value-row">
+              <span class="metric-value" data-fast-count="92">0</span><span class="metric-suffix">%</span>
+            </div>
+            <div class="metric-label">Lead Generation Increase</div>
+            <div class="metric-bars">
+              <div class="mini-bar" style="height:30%"></div>
+              <div class="mini-bar" style="height:45%"></div>
+              <div class="mini-bar" style="height:40%"></div>
+              <div class="mini-bar" style="height:65%"></div>
+              <div class="mini-bar" style="height:55%"></div>
+              <div class="mini-bar" style="height:85%"></div>
+              <div class="mini-bar" style="height:100%"></div>
+            </div>
+          </div>
+
+          <div class="metric-col">
+            <div class="metric-value-row">
+              <span class="metric-suffix">#</span><span class="metric-value" data-fast-count="1">0</span>
+            </div>
+            <div class="metric-label">Google Rankings (Page 1)</div>
+            <div class="metric-bars">
+              <div class="mini-bar" style="height:50%"></div>
+              <div class="mini-bar" style="height:60%"></div>
+              <div class="mini-bar" style="height:55%"></div>
+              <div class="mini-bar" style="height:75%"></div>
+              <div class="mini-bar" style="height:80%"></div>
+              <div class="mini-bar" style="height:92%"></div>
+              <div class="mini-bar" style="height:100%"></div>
+            </div>
+          </div>
+
+          <div class="metric-col">
+            <div class="metric-value-row">
+              <span class="metric-value" data-fast-count="65">0</span><span class="metric-suffix">%</span>
+            </div>
+            <div class="metric-label">Conversion Rate Boost</div>
+            <svg class="metric-chart-svg" viewBox="0 0 160 40" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e8b96a" stop-opacity="0.5" />
+                  <stop offset="100%" stop-color="#e8b96a" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="metric-area" fill="url(#m2)"
+                d="M0,36 L20,34 L40,30 L60,32 L80,20 L100,22 L120,10 L140,12 L160,4 L160,40 L0,40 Z" />
+              <path class="metric-path" d="M0,36 L20,34 L40,30 L60,32 L80,20 L100,22 L120,10 L140,12 L160,4" />
+            </svg>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1603,22 +2195,26 @@
           <p>My technical background as a vibe programmer gives me a unique edge — I understand both the code and the
             content
             that search engines love.</p>
-          <div class="about-stats">
-            <div class="stat-card">
-              <div class="stat-num" data-target="10">0</div>
-              <div class="stat-label">+ SEO Niches</div>
+          <div class="kv-list stagger-children">
+            <div class="kv-row">
+              <span class="kv-key">SEO niches</span>
+              <span class="kv-value"><span data-target="30">0</span>+</span>
             </div>
-            <div class="stat-card">
-              <div class="stat-num" data-target="2">0</div>
-              <div class="stat-label">US States Ranked</div>
+            <div class="kv-row">
+              <span class="kv-key">US states ranked</span>
+              <span class="kv-value"><span data-target="2">0</span></span>
             </div>
-            <div class="stat-card">
-              <div class="stat-num">12+</div>
-              <div class="stat-label">Months of Experience</div>
+            <div class="kv-row">
+              <span class="kv-key">Experience</span>
+              <span class="kv-value">20+ months</span>
             </div>
-            <div class="stat-card">
-              <div class="stat-num" data-target="4">0</div>
-              <div class="stat-label">SEO Pillars Mastered</div>
+            <div class="kv-row">
+              <span class="kv-key">SEO pillars mastered</span>
+              <span class="kv-value"><span data-target="4">0</span>/4</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Projects completed</span>
+              <span class="kv-value"><span data-target="50">0</span>+</span>
             </div>
           </div>
         </div>
@@ -1626,27 +2222,40 @@
           <div class="section-label">Journey</div>
           <h3
             style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:2rem;">
-            Timeline</h3>
-          <div class="timeline">
+            Career Log</h3>
+          <div class="timeline stagger-children">
+            <div class="timeline-item is-current">
+              <div class="timeline-date">July 2026 — Present <span class="timeline-status">Active</span></div>
+              <div class="timeline-title">SEO Executive</div>
+              <div class="timeline-sub">Quadroots Technologies — Managing Local &amp; Global SEO strategies, Technical
+                SEO, and digital growth initiatives.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Jan 2026 — April 2026</div>
+              <div class="timeline-title">Senior SEO Executive</div>
+              <div class="timeline-sub">WordX BPO — Managed Local &amp; Global SEO campaigns, Technical SEO, keyword
+                strategy, and performance optimization for US-based clients.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Aug 2025 — Dec 2025</div>
+              <div class="timeline-title">SEO Intern / Junior SEO Executive</div>
+              <div class="timeline-sub">Ciao Design Agency — Learned core SEO fundamentals, keyword research, on-page
+                optimization, and technical SEO.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">June 2024 — July 2025</div>
+              <div class="timeline-title">Front-End Developer Intern</div>
+              <div class="timeline-sub">Devs-In (Remote) — Developed responsive web interfaces using HTML, CSS,
+                JavaScript, and React.</div>
+            </div>
+
             <div class="timeline-item">
               <div class="timeline-date">2022 — Present</div>
               <div class="timeline-title">Bachelor of Computer Science</div>
               <div class="timeline-sub">University of Management &amp; Technology — GPA: 3.25/4.0</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">Jan 2026 — Present</div>
-              <div class="timeline-title">Senior SEO Executive</div>
-              <div class="timeline-sub">Wordx BPO - Hands-on Experience with US Projects</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">Aug 2025 — Dec 2025</div>
-              <div class="timeline-title">SEO Internship / Junior Executive</div>
-              <div class="timeline-sub">Ciao Design Agency — Learned core SEO fundamentals</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">June 2024 — July 2025</div>
-              <div class="timeline-title">Front-End Developer (Internship)</div>
-              <div class="timeline-sub">Devs-In Internship(Remote) — HTML, CSS, JavaScript projects</div>
             </div>
           </div>
         </div>
@@ -1658,94 +2267,74 @@
   <section id="experience">
     <div class="container">
       <div class="fade-in">
-        <div class="section-label">SEO Projects</div>
+        <div class="section-label">Case Studies</div>
         <h2 class="section-title">Real-World Experience</h2>
       </div>
-      <div class="exp-grid">
-        <div class="exp-card fade-in">
-          <div class="exp-niche">Security Industry</div>
-          <div class="exp-title">Security Services — CCTV, Surveillance &amp; Guards</div>
-          <div class="exp-desc">Led comprehensive SEO strategy for security service companies covering CCTV
+
+      <div class="serp-searchbar fade-in">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+        <span class="serp-search-text">seo case studies by industry — meraj ul abdin</span>
+      </div>
+      <div class="serp-meta fade-in">About 6 results (0.38 seconds)</div>
+
+      <div class="serp-results stagger-children">
+        <div class="serp-result">
+          <div class="serp-breadcrumb">merajulabdin.dev<span class="seg-sep">›</span>case-studies<span
+              class="seg-sep">›</span>security-services</div>
+          <div class="serp-title">Security Services SEO — CCTV, Surveillance &amp; Guards</div>
+          <div class="serp-desc">Led comprehensive SEO strategy for security service companies covering CCTV
             installation, surveillance systems, security guards, and hybrid security solutions. Executed technical
             audits and content optimization.</div>
-          <div class="exp-achievement">✓ City → State → Multi-State Rankings</div>
+          <span class="serp-tag">✓ City → State → Multi-State Rankings</span>
         </div>
-        <div class="exp-card fade-in">
-          <div class="exp-niche">International SEO</div>
-          <div class="exp-title">Dental Instruments — German Market</div>
-          <div class="exp-desc">Executed international SEO campaign for dental instrument suppliers targeting the German
-            market. Implemented multi-language optimization and semantic SEO strategies for niche B2B audience.</div>
-          <div class="exp-achievement">✓ 40%+ Organic Traffic Growth</div>
+
+        <div class="serp-result">
+          <div class="serp-breadcrumb">merajulabdin.dev<span class="seg-sep">›</span>case-studies<span
+              class="seg-sep">›</span>dental-instruments-de</div>
+          <div class="serp-title">Dental Instruments — German Market (International SEO)</div>
+          <div class="serp-desc">Executed international SEO campaign for dental instrument suppliers targeting the
+            German market. Implemented multi-language optimization and semantic SEO strategies for niche B2B
+            audience.</div>
+          <span class="serp-tag">✓ 40%+ Organic Traffic Growth</span>
         </div>
-        <div class="exp-card fade-in">
-          <div class="exp-niche">Home Services</div>
-          <div class="exp-title">Plumbing &amp; Roofing B2B</div>
-          <div class="exp-desc">Developed local and regional SEO strategies for plumbing and roofing service companies.
-            Improved Google Business Profile optimization and local citation building across multiple US cities.</div>
-          <div class="exp-achievement">✓ City → State → Multi-State Rankings</div>
+
+        <div class="serp-result">
+          <div class="serp-breadcrumb">merajulabdin.dev<span class="seg-sep">›</span>case-studies<span
+              class="seg-sep">›</span>plumbing-roofing</div>
+          <div class="serp-title">Plumbing &amp; Roofing B2B — Local Service SEO</div>
+          <div class="serp-desc">Developed local and regional SEO strategies for plumbing and roofing service
+            companies. Improved Google Business Profile optimization and local citation building across multiple
+            US cities.</div>
+          <span class="serp-tag">✓ City → State → Multi-State Rankings</span>
         </div>
-        <div class="exp-card fade-in">
-          <div class="exp-niche">Specialty Services</div>
-          <div class="exp-title">Painting &amp; Insulation Companies</div>
-          <div class="exp-desc">Developed comprehensive SEO strategy for painting and insulation service companies.
-            Technical audits resolved indexing issues and improved crawl budget allocation for better visibility.</div>
-          <div class="exp-achievement">✓ 40%+ Organic Traffic Growth</div>
+
+        <div class="serp-result">
+          <div class="serp-breadcrumb">merajulabdin.dev<span class="seg-sep">›</span>case-studies<span
+              class="seg-sep">›</span>painting-insulation</div>
+          <div class="serp-title">Painting &amp; Insulation Companies — Technical SEO</div>
+          <div class="serp-desc">Developed comprehensive SEO strategy for painting and insulation service companies.
+            Technical audits resolved indexing issues and improved crawl budget allocation for better visibility.
+          </div>
+          <span class="serp-tag">✓ 40%+ Organic Traffic Growth</span>
         </div>
-        <div class="exp-card fade-in">
-          <div class="exp-niche">Automotive</div>
-          <div class="exp-title">Junk Cars — Auto Services</div>
-          <div class="exp-desc">Managed SEO campaign for junk car removal and auto salvage businesses. Targeted
+
+        <div class="serp-result">
+          <div class="serp-breadcrumb">merajulabdin.dev<span class="seg-sep">›</span>case-studies<span
+              class="seg-sep">›</span>auto-salvage</div>
+          <div class="serp-title">Junk Cars &amp; Auto Salvage — High-Intent Keyword SEO</div>
+          <div class="serp-desc">Managed SEO campaign for junk car removal and auto salvage businesses. Targeted
             high-intent keywords and built authoritative backlinks from automotive industry sites.</div>
-          <div class="exp-achievement">✓ City → State → Multi-State Rankings</div>
+          <span class="serp-tag">✓ City → State → Multi-State Rankings</span>
         </div>
-        <div class="exp-card fade-in">
-          <div class="exp-niche">Education</div>
-          <div class="exp-title">Training Centers</div>
-          <div class="exp-desc">Optimized online presence for professional training centers and educational
+
+        <div class="serp-result">
+          <div class="serp-breadcrumb">merajulabdin.dev<span class="seg-sep">›</span>case-studies<span
+              class="seg-sep">›</span>training-centers</div>
+          <div class="serp-title">Professional Training Centers — Lead Gen SEO</div>
+          <div class="serp-desc">Optimized online presence for professional training centers and educational
             institutions. Focused on course-specific keyword targeting and content strategy to attract qualified
             enrollees.</div>
-          <div class="exp-achievement">✓ Lead Generation Improved</div>
-        </div>
-      </div>
-
-      <!-- Work History -->
-      <div class="work-history fade-in">
-        <h3>Work History</h3>
-        <div class="work-item">
-          <div class="work-period">Jan 2026 — Present</div>
-          <div>
-            <div class="work-role">Senior SEO Executive</div>
-            <div class="work-company">Wordx BPO</div>
-            <ul class="work-list">
-              <li>Manage multi-industry SEO campaigns across security, automotive, and home services sectors</li>
-              <li>Execute technical SEO audits including site speed, Core Web Vitals, and schema markup</li>
-              <li>Build content strategies and execute off-page link building to improve domain authority</li>
-              <li>Track keyword rankings from city → state → multi-state level in California and New Jersey</li>
-              <li>Manage international SEO project for German dental instruments market</li>
-            </ul>
-          </div>
-        </div>
-        <div class="work-item">
-          <div class="work-period">Aug 2025 — Dec 2025</div>
-          <div>
-            <div class="work-role">Junior SEO Executive</div>
-            <div class="work-company">Ciao Design Agency</div>
-            <ul class="work-list">
-              <li>Assisted in keyword research, on-page optimization, and competitor analysis</li>
-              <li>Contributed to content writing and off-page SEO</li>
-            </ul>
-          </div>
-        </div>
-        <div class="work-item">
-          <div class="work-period">June 2024 — July 2025</div>
-          <div>
-            <div class="work-role">Front-End Developer (Internship)</div>
-            <div class="work-company">Devs-In</div>
-            <ul class="work-list">
-              <li>Developed responsive web pages and improved user interface designs for better user experience</li>
-              <li>Collaborated with team members on website projects while gaining practical development experience</li>
-            </ul>
-          </div>
+          <span class="serp-tag">✓ Lead Generation Improved</span>
         </div>
       </div>
     </div>
@@ -1758,21 +2347,30 @@
         <div class="section-label">Key Wins</div>
         <h2 class="section-title">Achievements &amp; Results</h2>
       </div>
-      <div class="ach-grid">
-        <div class="ach-card fade-in">
-          <div class="ach-icon">📍</div>
-          <div class="ach-num" data-target="2">0</div>
-          <div class="ach-label">US States with top rankings<br>(California &amp; New Jersey)</div>
+      <div class="ach-stat-row fade-in">
+        <div class="metric-col">
+          <div class="metric-value-row">
+            <span class="metric-value" data-target="2">0</span>
+          </div>
+          <div class="metric-label">US states with top rankings (CA &amp; NJ)</div>
         </div>
-        <div class="ach-card fade-in">
-          <div class="ach-icon">🎯</div>
-          <div class="ach-num" data-target="10">0</div>
-          <div class="ach-label">+ Niche industries<br>managed successfully</div>
+        <div class="metric-col">
+          <div class="metric-value-row">
+            <span class="metric-value" data-target="30">0</span><span class="metric-suffix">+</span>
+          </div>
+          <div class="metric-label">Niche industries managed successfully</div>
         </div>
-        <div class="ach-card fade-in">
-          <div class="ach-icon">🔧</div>
-          <div class="ach-num" data-target="4">0</div>
-          <div class="ach-label">SEO Pillars mastered<br>(On-Page, Off-Page, Technical, AI Optimization)</div>
+        <div class="metric-col">
+          <div class="metric-value-row">
+            <span class="metric-value" data-target="4">0</span><span class="metric-suffix">/4</span>
+          </div>
+          <div class="metric-label">SEO pillars mastered — on-page, off-page, technical, AI</div>
+        </div>
+        <div class="metric-col">
+          <div class="metric-value-row">
+            <span class="metric-value" data-target="50">0</span><span class="metric-suffix">+</span>
+          </div>
+          <div class="metric-label">Projects completed across all industries</div>
         </div>
       </div>
 
@@ -1799,9 +2397,9 @@
             <div class="rank-step-val">Multi-State</div>
           </div>
           <div class="rank-arrow">→</div>
-          <div class="rank-step" style="border-color:var(--gold);background:rgba(201,151,58,0.1)">
+          <div class="rank-step is-final">
             <div class="rank-step-label">Current</div>
-            <div class="rank-step-val" style="color:var(--gold-light)">CA + NJ 🏆</div>
+            <div class="rank-step-val">CA + NJ 🏆</div>
           </div>
         </div>
       </div>
@@ -1941,42 +2539,29 @@
       </div>
       <div class="contact-grid">
         <div class="fade-in">
-          <div class="contact-info-item">
-            <div class="contact-icon">📞</div>
-            <div>
-              <div class="contact-info-label">Phone</div>
-              <div class="contact-info-val">0371 0691717</div>
+          <div class="kv-list stagger-children">
+            <div class="kv-row">
+              <span class="kv-key">Phone</span>
+              <span class="kv-value">0371 0691717</span>
             </div>
-          </div>
-          <div class="contact-info-item">
-            <div class="contact-icon">✉️</div>
-            <div>
-              <div class="contact-info-label">Email</div>
-              <div class="contact-info-val">merajulabdin2226@gmail.com</div>
+            <div class="kv-row">
+              <span class="kv-key">Email</span>
+              <span class="kv-value">merajulabdin2226@gmail.com</span>
             </div>
-          </div>
-          <div class="contact-info-item">
-            <div class="contact-icon">📍</div>
-            <div>
-              <div class="contact-info-label">Address</div>
-              <div class="contact-info-val">C-Block Johar Town Lahore, Pakistan</div>
-            </div>
-          </div>
-          <div class="contact-info-item">
-            <div class="contact-icon">🎓</div>
-            <div>
-              <div class="contact-info-label">University</div>
-              <div class="contact-info-val">University of Management &amp; Technology (UMT)</div>
+            <div class="kv-row">
+              <span class="kv-key">Address</span>
+              <span class="kv-value">C-Block Johar Town, Lahore, Pakistan</span>
             </div>
           </div>
         </div>
         <div class="fade-in">
-          <form class="contact-form" onsubmit="return false;">
-            <input type="text" class="form-input" placeholder="Your Name">
-            <input type="email" class="form-input" placeholder="Your Email">
-            <input type="text" class="form-input" placeholder="Subject">
-            <textarea class="form-input" placeholder="Your Message"></textarea>
-            <button type="submit" class="btn-submit">Send Message →</button>
+          <form id="contactForm" class="contact-form">
+            <input type="text" name="name" class="form-input" placeholder="Your Name" required>
+            <input type="email" name="email" class="form-input" placeholder="Your Email" required>
+            <input type="text" name="subject" class="form-input" placeholder="Subject">
+            <textarea name="message" class="form-input" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn-submit" id="contactSubmitBtn">Send Message →</button>
+            <div id="contactFormStatus" style="margin-top:0.75rem;font-size:0.9rem;"></div>
           </form>
         </div>
       </div>
@@ -2042,10 +2627,38 @@
       const inc = target / 40;
       const timer = setInterval(() => {
         current += inc;
-        if (current >= target) { el.textContent = target + (target >= 10 ? '+' : ''); clearInterval(timer); }
+        if (current >= target) { el.textContent = target; clearInterval(timer); }
         else { el.textContent = Math.floor(current); }
       }, 40);
     }
+
+    // Fast eased count-up (used by growth-strip metrics + hero cards)
+    function countUpFast(el, duration = 900) {
+      if (el.dataset.counted) return;
+      el.dataset.counted = '1';
+      const target = parseInt(el.dataset.fastCount || el.dataset.count, 10);
+      if (!target) return;
+      const start = performance.now();
+      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        el.textContent = Math.floor(easeOutCubic(p) * target);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // ───── GROWTH STRIP METRIC CARDS ─────
+    const metricObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('[data-fast-count]').forEach(el => countUpFast(el, 900));
+        }
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.metric-row').forEach(el => metricObserver.observe(el));
 
     // ───── INTERSECTION OBSERVER ─────
     const animateClasses = ['fade-in', 'slide-left', 'slide-right', 'slide-up', 'zoom-in', 'flip-in', 'glow-text', 'clip-reveal', 'stagger-children', 'section-line'];
@@ -2097,48 +2710,9 @@
     });
 
     // ───── SECTION ENTRANCE EFFECTS ─────
-    // Add stagger to exp cards
-    const expGrid = document.querySelector('.exp-grid');
-    if (expGrid) expGrid.classList.add('stagger-children');
-
     // Add stagger to tool badges
     const toolsGrid = document.querySelector('.tools-grid');
     if (toolsGrid) toolsGrid.classList.add('stagger-children');
-
-    // Add slide-left to timeline items
-    document.querySelectorAll('.timeline-item').forEach((el, i) => {
-      el.classList.add('slide-left');
-      el.style.transitionDelay = (i * 0.15) + 's';
-      observer.observe(el);
-    });
-
-    // Add zoom-in to stat cards
-    document.querySelectorAll('.stat-card').forEach((el, i) => {
-      el.classList.add('zoom-in');
-      el.style.transitionDelay = (i * 0.1) + 's';
-      observer.observe(el);
-    });
-
-    // Add flip-in to ach cards
-    document.querySelectorAll('.ach-card').forEach((el, i) => {
-      el.classList.add('flip-in');
-      el.style.transitionDelay = (i * 0.15) + 's';
-      observer.observe(el);
-    });
-
-    // Add slide-right to work items
-    document.querySelectorAll('.work-item').forEach((el, i) => {
-      el.classList.add('slide-right');
-      el.style.transitionDelay = (i * 0.1) + 's';
-      observer.observe(el);
-    });
-
-    // Add slide-up to contact info items
-    document.querySelectorAll('.contact-info-item').forEach((el, i) => {
-      el.classList.add('slide-up');
-      el.style.transitionDelay = (i * 0.12) + 's';
-      observer.observe(el);
-    });
 
     // Hero elements stagger
     const heroContent = document.querySelector('.hero-content');
@@ -2153,6 +2727,58 @@
           el.style.opacity = '1';
           el.style.transform = 'none';
         }, 100);
+      });
+    }
+
+    // ───── HERO GROWTH CARDS REVEAL ─────
+    document.querySelectorAll('.hero-growth-card').forEach((card, i) => {
+      setTimeout(() => {
+        card.classList.add('visible');
+        card.querySelectorAll('.count-target').forEach(el => countUpFast(el, 700));
+      }, 500 + i * 180);
+    });
+
+    // ───── MAGNETIC BUTTONS ─────
+    document.querySelectorAll('.hero-btns a').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = e.clientX - rect.left - rect.width / 2;
+        const relY = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${relX * 0.25}px, ${relY * 0.35}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
+      });
+    });
+
+    // ───── CONTACT FORM SUBMISSION ─────
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      const submitBtn = document.getElementById('contactSubmitBtn');
+      const statusEl = document.getElementById('contactFormStatus');
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.textContent = '';
+        statusEl.style.color = '';
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/merajulabdindev@gmail.com', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(contactForm)
+          });
+          if (!res.ok) throw new Error('Request failed');
+          statusEl.textContent = 'Thanks! Your message has been sent.';
+          statusEl.style.color = '#22c55e';
+          contactForm.reset();
+        } catch (err) {
+          statusEl.textContent = 'Something went wrong. Please email merajulabdindev@gmail.com directly.';
+          statusEl.style.color = '#ef4444';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message →';
+        }
       });
     }
 
